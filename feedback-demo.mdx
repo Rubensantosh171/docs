@@ -1,0 +1,104 @@
+---
+title: "Feedback Widget Demo"
+description: "Test the custom feedback widget with detailed feedback options"
+---
+
+# Feedback Widget Demo
+
+This page demonstrates the custom feedback collection system that appears after users click thumbs up or thumbs down.
+
+## How it works
+
+1. **Initial State**: Users see thumbs up/down buttons with the question "Was this page helpful?"
+2. **Positive Feedback**: Clicking thumbs up shows options like:
+   - Accurate
+   - Solved my problem
+   - Easy to understand
+   - Helped me decide to use the product
+   - Another reason
+
+3. **Negative Feedback**: Clicking thumbs down shows options like:
+   - Inaccurate
+   - Couldn't find what I was looking for
+   - Hard to understand
+   - Code sample errors
+   - Another reason (with optional text field)
+
+4. **Submission**: After selecting an option and clicking Submit, users see a success message
+5. **Reset**: The widget automatically resets after 3 seconds
+
+## Features
+
+✅ Clean, modern UI matching your documentation theme
+✅ Dark mode support
+✅ Responsive design for mobile devices
+✅ Smooth animations and transitions
+✅ Accessibility features (ARIA labels)
+✅ Console logging for testing (can be connected to your analytics)
+
+## Sample Content
+
+Here's some sample documentation content to make this page more realistic.
+
+### Getting Started
+
+To integrate this feedback widget into your documentation pages, you have two options:
+
+#### Option 1: Use the Snippet
+
+Add the following to any MDX page where you want the feedback widget:
+
+```mdx
+<Snippet file="feedback-widget.mdx" />
+```
+
+#### Option 2: Import Directly
+
+Import the component directly in your MDX file:
+
+```mdx
+import FeedbackWidget from '/components/FeedbackWidget.tsx';
+
+<FeedbackWidget />
+```
+
+### Customization
+
+The feedback widget can be customized by editing the following files:
+
+- **Component Logic**: `/components/FeedbackWidget.tsx`
+- **Styling**: `/components/FeedbackWidget.css`
+
+### Integration with Analytics
+
+To send feedback data to your analytics platform, modify the `handleSubmit` function in `FeedbackWidget.tsx`:
+
+```typescript
+const handleSubmit = (e: React.FormEvent) => {
+  e.preventDefault();
+  
+  const feedbackData = {
+    type: feedbackType,
+    option: selectedOption,
+    additionalFeedback: additionalFeedback,
+    page: window.location.pathname,
+    timestamp: new Date().toISOString()
+  };
+  
+  // Send to your analytics or backend
+  fetch('/api/feedback', { 
+    method: 'POST', 
+    body: JSON.stringify(feedbackData) 
+  });
+  
+  setIsSubmitted(true);
+};
+```
+
+## Try it out!
+
+Scroll down to see the feedback widget in action. Try both thumbs up and thumbs down to see the different feedback options.
+
+---
+
+<Snippet file="feedback-widget.mdx" />
