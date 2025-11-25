@@ -1,0 +1,113 @@
+export const FeedbackWidget = ({ pageTitle = "this page" }) => {
+  const [state, setState] = React.useState({
+    feedbackType: null,
+    selectedReason: null,
+    additionalFeedback: '',
+    submitted: false,
+    showTextArea: false
+  });
+
+  const positiveReasons = [
+    { id: 'accurate', label: 'Accurate', description: 'Accurately describes the product or feature.' },
+    { id: 'solved', label: 'Solved my problem.', description: 'Helped me resolve an issue.' },
+    { id: 'easy', label: 'Easy to understand', description: 'Easy to follow and comprehend.' },
+    { id: 'helped-decide', label: 'Helped me decide to use the product', description: 'Convinced me to adopt the product or feature.' },
+    { id: 'other-positive', label: 'Another reason', description: null }
+  ];
+
+  const negativeReasons = [
+    { id: 'inaccurate', label: 'Inaccurate', description: "Doesn't accurately describe the product or feature." },
+    { id: 'missing', label: "Couldn't find what I was looking for", description: 'Missing important information.' },
+    { id: 'hard', label: 'Hard to understand', description: 'Too complicated or unclear.' },
+    { id: 'code-errors', label: 'Code sample errors', description: 'One or more code samples are incorrect.' },
+    { id: 'other-negative', label: 'Another reason', description: null }
+  ];
+
+  const handleThumbsClick = (type) => {
+    setState(prev => ({
+      ...prev,
+      feedbackType: type,
+      selectedReason: null,
+      showTextArea: false,
+      additionalFeedback: ''
+    }));
+  };
+
+  const handleReasonSelect = (reasonId) => {
+    setState(prev => ({
+      ...prev,
+      selectedReason: reasonId,
+      showTextArea: reasonId === 'inaccurate' || reasonId.startsWith('other')
+    }));
+  };
+
+  const handleSubmit = () => {
+    console.log('Feedback submitted:', {
+      type: state.feedbackType,
+      reason: state.selectedReason,
+      additionalFeedback: state.additionalFeedback,
+      page: pageTitle
+    });
+    setState(prev => ({ ...prev, submitted: true }));
+  };
+
+  const handleReset = () => {
+    setState({
+      feedbackType: null,
+      selectedReason: null,
+      additionalFeedback: '',
+      submitted: false,
+      showTextArea: false
+    });
+  };
+
+  if (state.submitted) {
+    return (
+      <div style={{ marginTop: '2rem', padding: '1.5rem', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#fafafa', textAlign: 'center' }}>
+        <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
+        <div style={{ fontSize: '1.125rem', fontWeight: '600', color: '#374151', marginBottom: '0.5rem' }}>Thank you for your feedback!</div>
+        <p style={{ fontSize: '0.875rem', color: '#6b7280' }}>Your input helps us improve our documentation.</p>
+        <span style={{ color: '#6366f1', cursor: 'pointer', textDecoration: 'underline', fontSize: '0.875rem' }} onClick={handleReset}>Submit more feedback</span>
+      </div>
+    );
+  }
+
+  return (
+    <div style={{ marginTop: '2rem', padding: '1.5rem', borderRadius: '8px', border: '1px solid #e5e7eb', backgroundColor: '#fafafa' }}>
+      {!state.feedbackType ? (
+        <div>
+          <div style={{ fontSize: '1rem', fontWeight: '600', marginBottom: '1rem', color: '#374151' }}>Was this page helpful?</div>
+          <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center' }}>
+            <button onClick={() => handleThumbsClick('positive')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '8px', border: '2px solid #d1d5db', backgroundColor: 'transparent', cursor: 'pointer', fontSize: '1.25rem' }}>👍</button>
+            <button onClick={() => handleThumbsClick('negative')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '8px', border: '2px solid #d1d5db', backgroundColor: 'transparent', cursor: 'pointer', fontSize: '1.25rem' }}>👎</button>
+          </div>
+        </div>
+      ) : (
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
+            <button onClick={() => handleThumbsClick('positive')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '8px', border: state.feedbackType === 'positive' ? '2px solid #16A34A' : '2px solid #d1d5db', backgroundColor: state.feedbackType === 'positive' ? '#DCFCE7' : 'transparent', cursor: 'pointer', fontSize: '1.25rem' }}>👍</button>
+            <button onClick={() => handleThumbsClick('negative')} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '40px', height: '40px', borderRadius: '8px', border: state.feedbackType === 'negative' ? '2px solid #DC2626' : '2px solid #d1d5db', backgroundColor: state.feedbackType === 'negative' ? '#FEE2E2' : 'transparent', cursor: 'pointer', fontSize: '1.25rem' }}>👎</button>
+          </div>
+          <div style={{ fontSize: '1.125rem', fontWeight: '600', marginBottom: '1rem', color: '#1f2937' }}>{state.feedbackType === 'positive' ? 'What did you like?' : 'What went wrong?'}</div>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+            {(state.feedbackType === 'positive' ? positiveReasons : negativeReasons).map((reason) => (
+              <div key={reason.id} onClick={() => handleReasonSelect(reason.id)} style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', padding: '0.75rem', borderRadius: '8px', border: state.selectedReason === reason.id ? '1px solid #6366f1' : '1px solid #e5e7eb', backgroundColor: state.selectedReason === reason.id ? '#EEF2FF' : 'transparent', cursor: 'pointer' }}>
+                <div style={{ width: '20px', height: '20px', borderRadius: '50%', border: state.selectedReason === reason.id ? '2px solid #6366f1' : '2px solid #9ca3af', backgroundColor: state.selectedReason === reason.id ? '#6366f1' : 'transparent', display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: '2px' }}>
+                  {state.selectedReason === reason.id && <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: 'white' }} />}
+                </div>
+                <div>
+                  <div style={{ fontWeight: '600', color: '#374151', marginBottom: '0.25rem' }}>{reason.label}</div>
+                  {reason.description && <div style={{ fontSize: '0.875rem', color: '#6b7280' }}>{reason.description}</div>}
+                </div>
+              </div>
+            ))}
+          </div>
+          {state.showTextArea && (
+            <textarea style={{ width: '100%', minHeight: '80px', padding: '0.75rem', borderRadius: '8px', border: '1px solid #d1d5db', marginTop: '0.75rem', fontSize: '0.875rem', resize: 'vertical', fontFamily: 'inherit' }} placeholder="(Optional) Try to be as specific and detailed as possible!" value={state.additionalFeedback} onChange={(e) => setState(prev => ({ ...prev, additionalFeedback: e.target.value }))} />
+          )}
+          <button onClick={handleSubmit} disabled={!state.selectedReason} style={{ marginTop: '1rem', padding: '0.625rem 1.25rem', borderRadius: '6px', border: '1px solid #d1d5db', backgroundColor: 'white', color: '#374151', fontWeight: '500', cursor: state.selectedReason ? 'pointer' : 'not-allowed', opacity: state.selectedReason ? 1 : 0.5 }}>Submit</button>
+        </div>
+      )}
+    </div>
+  );
+};
