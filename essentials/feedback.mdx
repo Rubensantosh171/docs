@@ -1,0 +1,98 @@
+---
+title: "Page Feedback"
+description: "Collect detailed feedback from users with an interactive feedback widget"
+icon: "comments"
+---
+
+import { FeedbackWidget } from '/snippets/feedback-widget.mdx';
+
+## Overview
+
+The feedback widget allows you to collect detailed feedback from users after they interact with the thumbs up/thumbs down buttons. This helps you understand not just whether a page was helpful, but specifically what users liked or what went wrong.
+
+## Features
+
+<CardGroup cols={2}>
+  <Card title="Positive Feedback Options" icon="thumbs-up">
+    When users click thumbs up, they can specify:
+    - **Accurate** - Accurately describes the product or feature
+    - **Solved my problem** - Helped resolve an issue
+    - **Easy to understand** - Easy to follow and comprehend
+    - **Helped me decide** - Convinced them to adopt the product
+    - **Another reason** - Custom feedback option
+  </Card>
+  <Card title="Negative Feedback Options" icon="thumbs-down">
+    When users click thumbs down, they can specify:
+    - **Inaccurate** - Doesn't accurately describe the product
+    - **Couldn't find info** - Missing important information
+    - **Hard to understand** - Too complicated or unclear
+    - **Code sample errors** - Incorrect code samples
+    - **Another reason** - Custom feedback option
+  </Card>
+</CardGroup>
+
+## Demo
+
+Try the interactive feedback widget below:
+
+<FeedbackWidget pageTitle="Page Feedback Demo" />
+
+## Usage
+
+To add the feedback widget to your pages, import the component and use it in your MDX files:
+
+```mdx
+---
+title: "Your Page Title"
+---
+
+import { FeedbackWidget } from '/snippets/feedback-widget.mdx';
+
+Your page content here...
+
+<FeedbackWidget pageTitle="Your Page Title" />
+```
+
+## Customization
+
+The `FeedbackWidget` component accepts the following props:
+
+<ResponseField name="pageTitle" type="string" default="this page">
+  The title of the current page, used for logging and analytics purposes.
+</ResponseField>
+
+## Implementation Details
+
+The feedback widget is built as a reusable React component using Mintlify's snippet system. It includes:
+
+1. **Initial State**: Shows thumbs up/thumbs down buttons
+2. **Selection State**: After clicking a thumb, shows relevant options
+3. **Text Input**: For certain options (like "Inaccurate" or "Another reason"), shows a text area for additional details
+4. **Submission**: Logs feedback to console (can be extended to send to your backend)
+5. **Thank You**: Shows confirmation after submission
+
+### Extending with Backend Integration
+
+To send feedback to your backend, modify the `handleSubmit` function in the snippet to include an API call:
+
+```javascript
+const handleSubmit = async () => {
+  // Send to your backend/webhook
+  await fetch('https://your-api.com/feedback', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      type: feedbackType,
+      reason: selectedReason,
+      additionalFeedback: additionalFeedback,
+      page: pageTitle,
+      timestamp: new Date().toISOString()
+    })
+  });
+  setSubmitted(true);
+};
+```
+
+<Note>
+  The feedback widget complements Mintlify's built-in thumbs rating feature by providing more detailed feedback options.
+</Note>

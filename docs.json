@@ -34,7 +34,8 @@
               "essentials/markdown",
               "essentials/code",
               "essentials/images",
-              "essentials/reusable-snippets"
+              "essentials/reusable-snippets",
+              "essentials/feedback"
             ]
           },
           {
@@ -116,6 +117,11 @@
      "cursor",
      "vscode"
    ]
+  },
+  "feedback": {
+    "thumbsRating": true,
+    "suggestEdit": true,
+    "raiseIssue": true
   },
   "footer": {
     "socials": {
